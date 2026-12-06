@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import subprocess
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -256,10 +257,28 @@ def download_single_item(
         except Exception as exc:
             msg = str(exc)
             if opts.subs != "none" and ("subtitle" in msg.lower() or "429" in msg):
-                sub_note = "字幕触发限流，已跳过字幕保存视频"
-                _run_ydl("none")
+                if opts.subs == "en+zh":
+                    try:
+                        sub_note = "中文字幕触发限流，已保留英文字幕"
+                        _run_ydl("en")
+                    except Exception:
+                        sub_note = "字幕触发限流，已跳过字幕保存视频"
+                        _run_ydl("none")
+                else:
+                    sub_note = "字幕触发限流，已跳过字幕保存视频"
+                    _run_ydl("none")
             else:
                 raise
+
+        # Ensure any downloaded .vtt subtitles for this item are converted to .srt
+        if opts.subs != "none":
+            for vtt_file in stem_path.parent.glob(f"{stem_path.name}*.vtt"):
+                srt_file = vtt_file.with_suffix(".srt")
+                if not srt_file.exists():
+                    subprocess.run(
+                        [ffmpeg_exe, "-y", "-i", str(vtt_file), str(srt_file)],
+                        capture_output=True,
+                    )
 
         final_sz = expected_path.stat().st_size if expected_path.exists() else 0
         return emit(
