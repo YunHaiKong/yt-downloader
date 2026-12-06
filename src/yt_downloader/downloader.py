@@ -221,6 +221,8 @@ def download_single_item(
             "format": build_format_spec(opts.quality, fmt),
             "outtmpl": f"{stem_path}.%(ext)s",
             "ffmpeg_location": ffmpeg_exe,
+            "js_runtimes": {"node": {}},
+            "remote_components": {"ejs:github"},
             "quiet": True,
             "no_warnings": True,
             "retries": 4,
