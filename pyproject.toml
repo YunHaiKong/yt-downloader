@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yt-downloader"
+version = "0.1.0"
+description = "A modern YouTube channel, playlist & video downloader with desktop client, Web UI, CLI, and AI Agent Skill."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "YunHaiKong", email = "2389692497@qq.com"}
+]
+dependencies = [
+    "yt-dlp>=2026.0.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "typer>=0.12",
+    "rich>=13.0",
+    "imageio-ffmpeg>=0.5",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "pywebview>=5.0",
+]
+
+[project.scripts]
+yt-dl = "yt_downloader.cli:app"
+yt-dl-ui = "yt_downloader.cli:launch_ui"
+yt-dl-app = "yt_downloader.desktop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+yt_downloader = ["web/static/*"]

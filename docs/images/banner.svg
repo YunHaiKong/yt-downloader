@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/><stop offset="55%" stop-color="#171422"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="ytLogo" x1="0" y1="0" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff1c34"/><stop offset="100%" stop-color="#ff6b4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="298" rx="19" stroke="#2c3042" stroke-width="1.5"/>
+  <g transform="translate(72, 68)">
+    <rect width="88" height="88" rx="22" fill="url(#ytLogo)"/>
+    <polygon points="34,24 34,64 66,44" fill="#ffffff"/>
+  </g>
+  <text x="188" y="108" fill="#f8fafc" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="800">yt-downloader</text>
+  <rect x="188" y="122" width="150" height="4" rx="2" fill="url(#ytLogo)"/>
+  <text x="188" y="158" fill="#94a3b8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="500">YouTube 频道热门视频、播放列表与字幕下载器 · Desktop App + CLI + AI Skill</text>
+  <g transform="translate(72, 204)" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600">
+    <rect x="0" y="0" width="160" height="36" rx="18" fill="#1b2030" stroke="#343b52"/>
+    <text x="80" y="23" text-anchor="middle" fill="#fca5a5">按播放量最热门排序</text>
+    <rect x="176" y="0" width="146" height="36" rx="18" fill="#1b2030" stroke="#343b52"/>
+    <text x="249" y="23" text-anchor="middle" fill="#93c5fd">1080P / 4K / MP3</text>
+    <rect x="338" y="0" width="154" height="36" rx="18" fill="#1b2030" stroke="#343b52"/>
+    <text x="415" y="23" text-anchor="middle" fill="#86efac">中英双语 .srt 字幕</text>
+    <rect x="508" y="0" width="156" height="36" rx="18" fill="#1b2030" stroke="#343b52"/>
+    <text x="586" y="23" text-anchor="middle" fill="#fcd34d">独立 .exe 打开即用</text>
+  </g>
+</svg>

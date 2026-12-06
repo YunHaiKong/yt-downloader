@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yt-downloader · YouTube 频道与热门视频下载器</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">▶</span>
+        <div>
+          <h1>yt-downloader <span class="ver-tag">v0.1.0</span></h1>
+          <p class="subtitle">一键按热门排序下载 YouTube 频道、播放列表与字幕</p>
+        </div>
+      </div>
+      <span class="badge">yt-dlp + FFmpeg 自动混流</span>
+    </header>
+
+    <section class="card">
+      <div class="url-row">
+        <input id="urlInput" type="text" placeholder="粘贴 YouTube 频道 (@handle)、播放列表或单视频链接..." />
+        <button id="parseBtn" class="btn btn-primary" type="button">解析链接</button>
+      </div>
+      <div class="parse-opts">
+        <label><span>频道范围</span>
+          <select id="tabSelect">
+            <option value="all" selected>全部 (长视频 + Shorts)</option>
+            <option value="videos">仅长视频 (Videos)</option>
+            <option value="shorts">仅短视频 (Shorts)</option>
+          </select>
+        </label>
+        <label><span>排序方式</span>
+          <select id="sortSelect">
+            <option value="popular" selected>最热门 (按播放量降序)</option>
+            <option value="latest">最新发布</option>
+            <option value="duration">按时长降序</option>
+          </select>
+        </label>
+        <label><span>仅保留前 N 个</span>
+          <input id="topInput" type="number" min="1" placeholder="全部" />
+        </label>
+        <label><span>代理 (可选)</span>
+          <input id="proxyInput" type="text" placeholder="如 http://127.0.0.1:7890" />
+        </label>
+        <label><span>登录态 / Cookie (解决风控)</span>
+          <select id="browserCookieSelect">
+            <option value="" selected>不使用</option>
+            <option value="edge">从 Edge 读取</option>
+            <option value="chrome">从 Chrome 读取</option>
+            <option value="firefox">从 Firefox 读取</option>
+          </select>
+        </label>
+        <label><span>cookies.txt 路径 (可选)</span>
+          <input id="cookiesFileInput" type="text" placeholder="Netscape cookies.txt" />
+        </label>
+      </div>
+      <div id="parseError" class="error-text hidden"></div>
+    </section>
+
+    <section class="card hidden" id="sourceCard">
+      <div class="col-header">
+        <div>
+          <h2 id="srcTitle">-</h2>
+          <p class="meta" id="srcMeta">-</p>
+        </div>
+        <div class="col-actions">
+          <button id="selectTop10Btn" class="btn btn-ghost btn-sm" type="button">前10热门</button>
+          <button id="selectTop20Btn" class="btn btn-ghost btn-sm" type="button">前20热门</button>
+          <button id="selectAllBtn" class="btn btn-ghost btn-sm" type="button">全选</button>
+          <button id="deselectAllBtn" class="btn btn-ghost btn-sm" type="button">全不选</button>
+        </div>
+      </div>
+
+      <div class="options-grid">
+        <label><span>清晰度</span>
+          <select id="qualitySelect">
+            <option value="best">最高可用 (4K/8K)</option>
+            <option value="4k">4K (2160P)</option>
+            <option value="1440p">2K (1440P)</option>
+            <option value="1080p" selected>1080P 全高清</option>
+            <option value="720p">720P 高清</option>
+            <option value="480p">480P</option>
+          </select>
+        </label>
+        <label><span>输出格式</span>
+          <select id="formatSelect">
+            <option value="mp4" selected>MP4 (音视频)</option>
+            <option value="mkv">MKV (音视频)</option>
+            <option value="webm">WebM (音视频)</option>
+            <option value="m4a">M4A (仅音频)</option>
+            <option value="mp3">MP3 (转码音频)</option>
+          </select>
+        </label>
+        <label><span>字幕下载 (.srt)</span>
+          <select id="subsSelect">
+            <option value="en+zh" selected>英文 + 简体中文</option>
+            <option value="en">仅英文</option>
+            <option value="zh">仅简体中文</option>
+            <option value="none">不下载字幕</option>
+          </select>
+        </label>
+        <label><span>并发数</span>
+          <select id="concurrencySelect">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="path-row">
+        <label class="path-label">
+          <span>保存目录</span>
+          <div class="path-input-group">
+            <input id="outputDirInput" type="text" value="./downloads" />
+            <button id="pickFolderBtn" class="btn btn-ghost btn-sm" type="button">选择文件夹</button>
+            <button id="openFolderBtn" class="btn btn-ghost btn-sm" type="button">打开目录</button>
+          </div>
+        </label>
+        <label class="checkbox-inline"><input id="subfolderCheck" type="checkbox" checked /><span>自动建频道子目录</span></label>
+        <label class="checkbox-inline"><input id="overwriteCheck" type="checkbox" /><span>覆盖已存在</span></label>
+        <button id="downloadBtn" class="btn btn-accent" type="button">一键下载所选</button>
+      </div>
+
+      <div class="item-list" id="itemList"></div>
+    </section>
+
+    <section class="card">
+      <div class="col-header">
+        <h2>下载队列</h2>
+        <button id="clearFinishedBtn" class="btn btn-ghost btn-sm" type="button">清理已完成</button>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill"><span class="stat-k">总任务</span><span class="stat-v" id="statTotal">0</span></div>
+        <div class="stat-pill"><span class="stat-k">已完成</span><span class="stat-v stat-ok" id="statDone">0</span></div>
+        <div class="stat-pill"><span class="stat-k">实时总速度</span><span class="stat-v stat-accent" id="statSpeed">0.0 MB/s</span></div>
+        <div class="stat-pill"><span class="stat-k">已下载数据</span><span class="stat-v" id="statBytes">0.0 MB</span></div>
+      </div>
+      <div id="taskList" class="task-list"><p class="empty-hint">暂无下载任务</p></div>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
